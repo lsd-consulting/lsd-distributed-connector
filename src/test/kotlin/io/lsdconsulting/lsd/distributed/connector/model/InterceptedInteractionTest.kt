@@ -46,8 +46,8 @@ class InterceptedInteractionTest {
 
     @Test
     fun `should serialize and deserialize correctly`() {
-        val expectedInterceptedInteraction: InterceptedInteraction =
-            kRandom.nextObject(InterceptedInteraction::class.java)
+        val expectedInterceptedInteraction =
+            requireNotNull(kRandom.nextObject(InterceptedInteraction::class.java))
 
         val encodedBytes = ProtoBuf.encodeToByteArray(expectedInterceptedInteraction)
         val actualInterceptedInteraction = ProtoBuf.decodeFromByteArray<InterceptedInteraction>(encodedBytes)
